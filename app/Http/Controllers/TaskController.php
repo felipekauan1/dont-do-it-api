@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Http\JsonResponse;
 use App\Models\Task;
+use App\Http\Requests\StoreTaskRequest;
 
 class TaskController extends Controller
 {
@@ -17,12 +18,11 @@ class TaskController extends Controller
         ], 200);
     }
 
-    public function store(Request $request)
+    public function store(StoreTaskRequest $request)
     {
         $task = Task::create([
             'title' => $request->input('title'),
             'description' => $request->input('description'),
-            'failed' => $request->input('failed'),
         ]);
 
         return response()->json([
